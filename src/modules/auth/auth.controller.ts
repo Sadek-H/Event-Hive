@@ -15,7 +15,7 @@ export const userlogincontroll =async (req:Request,res:Response)=>{
         const result =await loginuser(req.body)
         console.log("data",result)
 
-        res.status(201).json({
+        res.status(200).json({
           success: true,
           message: "Login Successful",
           data: result

@@ -1,0 +1,36 @@
+
+import jwt from "jsonwebtoken";
+import config from "../config/index.js";
+import type { NextFunction, Request, Response } from "express";
+
+const auth = (req: Request, res: Response, next: NextFunction) => {
+  const authHeader = req.headers.authorization;
+  console.log("authheader",authHeader)
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return res.status(401).json({
+      success: false,
+      message: "Unauthorized",
+    });
+  }
+
+  const token = authHeader.split(" ")[1];
+  if (!token) {
+  return res.status(401).json({
+    success: false,
+    message: "Token is required",
+  });
+}
+  try {
+    const decoded = jwt.verify(token, config.jwt_secret);
+
+    res.locals.user = decoded;
+    next();
+  } catch (error) {
+    return res.status(401).json({
+      success: false,
+      message: "Invalid or expired token",
+    });
+  }
+};
+
+export default auth;
