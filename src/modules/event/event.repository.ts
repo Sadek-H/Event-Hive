@@ -24,4 +24,20 @@ export const createEvent = async (
 
 
 
+export const getevents = async ()=>{
+  const data = await pool.query(
+    `select * from events 
+    order by created_at desc`
+  )
+  console.log("data",data)
+  return data.rows;
+}
+export const geteventsid = async ()=>{
+  const data = await pool.query(
+    `select * from events 
+    where id = $1`
+  )
+  console.log("data",data)
+  return data.rows;
+}
 

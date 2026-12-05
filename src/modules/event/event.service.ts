@@ -1,4 +1,4 @@
-import { createEvent } from "./event.repository.js";
+import { createEvent, getevents, geteventsid } from "./event.repository.js";
 
 export const Eventcreate =async (
     data:{
@@ -11,3 +11,12 @@ export const Eventcreate =async (
       return result ;
 
     }
+
+export const geteventservice = async()=>{
+     const events = await getevents();
+     return events ;
+}
+export const geteventserviceid = async()=>{
+     const events = await geteventsid();
+     return events ;
+}
