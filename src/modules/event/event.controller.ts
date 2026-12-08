@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { Eventcreate, geteventservice, geteventserviceid } from "./event.service.js";
+import { Eventcreate, geteventservice, geteventserviceid, updateeventservice } from "./event.service.js";
 
 export const eventControll = async(req:Request,res:Response)=>{
          const organizer_id = res.locals.user.id;
@@ -36,3 +36,16 @@ export const geteventcontrollid = async(req:Request,res:Response)=>{
         data: result
       })
 }
+
+export const updateeventcontrol =async (req:Request,res:Response) => {
+     const Id = Number(req.params.id);
+     const body:any = await(req.body)
+     const data = await updateeventservice(Id, body);
+     console.log("data",data)
+     res.status(200).json({
+      success:true,
+      message: "Event updated successfully",
+      data: data
+     })
+}
+

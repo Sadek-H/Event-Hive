@@ -64,3 +64,33 @@ WHERE events.id = $1`,
   return data.rows[0];
 }
 
+export const updateevent = async (id: number, data: any) => {
+  const row = await pool.query(
+    `
+    UPDATE events
+    SET
+      title = COALESCE($1, title),
+      description = COALESCE($2, description),
+      category = COALESCE($3, category),
+      date = COALESCE($4, date),
+      location = COALESCE($5, location),
+      total_seats = COALESCE($6, total_seats),
+      price = COALESCE($7, price),
+      updated_at = NOW()
+    WHERE id = $8
+    RETURNING *
+    `,
+    [
+      data.title ?? null,
+      data.description ?? null,
+      data.category ?? null,
+      data.date ?? null,
+      data.location ?? null,
+      data.total_seats ?? null,
+      data.price ?? null,
+      id,
+    ]
+  );
+
+  return row.rows[0];
+};

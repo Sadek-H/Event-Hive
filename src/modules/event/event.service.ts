@@ -1,4 +1,4 @@
-import { createEvent, getevents, geteventsid } from "./event.repository.js";
+import { createEvent, getevents, geteventsid, updateevent } from "./event.repository.js";
 
 export const Eventcreate =async (
     data:{
@@ -32,4 +32,10 @@ export const geteventserviceid = async(Id:number)=>{
       email: organizer_email,
     },
      } ;
+}
+
+export const updateeventservice =async (id:number,data:any)=>{
+      const result = await updateevent(id,data)
+      console.log("Service:", result);
+       return result ;
 }
