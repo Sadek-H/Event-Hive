@@ -16,7 +16,20 @@ export const geteventservice = async()=>{
      const events = await getevents();
      return events ;
 }
-export const geteventserviceid = async()=>{
-     const events = await geteventsid();
-     return events ;
+
+
+export const geteventserviceid = async(Id:number)=>{
+     const events = await geteventsid(Id);
+      if (!events) {
+    return null;
+  }
+     const {organizer_user_id,organizer_name,organizer_email,...data} = events
+     return {
+          ...data,
+          organizer: {
+      id: organizer_user_id,
+      name: organizer_name,
+      email: organizer_email,
+    },
+     } ;
 }

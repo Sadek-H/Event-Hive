@@ -32,12 +32,35 @@ export const getevents = async ()=>{
   console.log("data",data)
   return data.rows;
 }
-export const geteventsid = async ()=>{
+export const geteventsid = async (Id:number )=>{
   const data = await pool.query(
-    `select * from events 
-    where id = $1`
+  ` SELECT
+    events.id,
+    events.title,
+    events.description,
+    events.category,
+    events.date,
+    events.location,
+    events.total_seats,
+    events.available_seats,
+    events.price,
+    events.organizer_id,
+    events.created_at,
+    events.updated_at,
+
+    users.id AS organizer_user_id,
+    users.name AS organizer_name,
+    users.email AS organizer_email
+
+FROM events
+JOIN users 
+ON events.organizer_id = users.id
+
+WHERE events.id = $1`,
+[Id]
   )
-  console.log("data",data)
-  return data.rows;
+
+
+  return data.rows[0];
 }
 

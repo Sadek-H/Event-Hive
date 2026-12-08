@@ -21,7 +21,15 @@ export const geteventcontroll = async(req:Request,res:Response)=>{
       })
 }
 export const geteventcontrollid = async(req:Request,res:Response)=>{
-      const result = await geteventserviceid();
+    const Id = Number(req.params.id)
+      const result = await geteventserviceid(Id);
+       if (!result) {
+    return res.status(404).json({
+      success: false,
+      message: "Event not found",
+    });
+  }
+
       res.status(200).json({
         success:true,
         message: "Events retrieved successfully",
