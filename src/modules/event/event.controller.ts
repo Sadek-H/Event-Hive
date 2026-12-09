@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { Eventcreate, geteventservice, geteventserviceid, updateeventservice } from "./event.service.js";
+import { deleteeventService, Eventcreate, geteventservice, geteventserviceid, updateeventservice } from "./event.service.js";
 
 export const eventControll = async(req:Request,res:Response)=>{
          const organizer_id = res.locals.user.id;
@@ -47,5 +47,18 @@ export const updateeventcontrol =async (req:Request,res:Response) => {
       message: "Event updated successfully",
       data: data
      })
+}
+
+export const deleteeventcontroller = async(req:Request,res:Response)=>{
+       const id = Number(req.params.id) ; 
+       const data = await deleteeventService(id);
+       console.log("data",data)
+       res.status(200).json({
+        
+  "success": true,
+  "message": "Event deleted successfully",
+  "data": null
+
+       })
 }
 

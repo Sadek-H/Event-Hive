@@ -94,3 +94,14 @@ export const updateevent = async (id: number, data: any) => {
 
   return row.rows[0];
 };
+
+export const eventdelete =async (id:number)=>{
+  const result =await pool.query(
+    `
+    delete from events
+    where id = $1
+    `,
+    [id]
+  )
+  return result.rows[0] ;
+}
