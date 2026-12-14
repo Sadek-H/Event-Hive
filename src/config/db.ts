@@ -3,13 +3,11 @@ import config from "./index.js";
 import fs from "fs";
 import path from "path";
 
- export  const pool = new Pool({
-        connectionString : config.DB_url
-    })
+export const pool = new Pool({
+  connectionString: config.DB_url,
+});
 
-
-
- export const initDB = async () => {
+export const initDB = async () => {
   try {
     await pool.query(`
       CREATE TABLE IF NOT EXISTS users (
@@ -41,13 +39,12 @@ import path from "path";
 
         CREATE TABLE IF NOT EXISTS bookings (
     id SERIAL PRIMARY KEY,
+    event_id INTEGER NOT null
 
-    event_id INTEGER NOT NULL
       REFERENCES events(id) ON DELETE CASCADE,
-
-    attendee_id INTEGER 
+    attendee_id INTEGER not null
       REFERENCES users(id),
-
+      
     tickets_booked INTEGER NOT NULL
       CHECK (tickets_booked > 0),
 
@@ -63,10 +60,8 @@ import path from "path";
 
     console.log("Database connected successfully");
     console.log("Tables initialized successfully");
-
   } catch (error) {
     console.log("Database initialization failed", error);
     process.exit(1);
   }
 };
-

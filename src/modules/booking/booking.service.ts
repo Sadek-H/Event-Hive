@@ -1,4 +1,5 @@
-import { Bookingticket } from "./booking.repository.js";
+import { Bookingticket, getbookings } from "./booking.repository.js";
+
 
 export const bookingService = async(  
     event_id: number,
@@ -9,4 +10,11 @@ export const bookingService = async(
   const data = await Bookingticket( event_id, attendee_id, tickets_booked)
   return data ; 
 
+}
+
+
+export const getbookingservice = async(id:number)=>{
+         
+      const data = await getbookings(id)
+      return data ; 
 }

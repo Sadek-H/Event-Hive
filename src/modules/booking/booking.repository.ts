@@ -49,3 +49,37 @@ console.log("eventData:", event.rows);
 
   return booking.rows[0];
 };
+
+
+
+export const getbookings = async (id: number) => {
+
+  const result = await pool.query(
+    `SELECT
+      bookings.id,
+
+      json_build_object(
+        'id', events.id,
+        'title', events.title,
+        'date', events.date,
+        'location', events.location
+      ) AS event,
+
+      bookings.tickets_booked,
+      bookings.total_price,
+      bookings.status,
+      bookings.created_at
+
+    FROM bookings
+
+    JOIN events
+    ON events.id = bookings.event_id
+
+    WHERE bookings.attendee_id = $1
+
+    ORDER BY bookings.created_at DESC`,
+    [id]
+  );
+
+  return result.rows;
+};

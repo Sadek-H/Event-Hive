@@ -24,6 +24,7 @@ const auth = (req: Request, res: Response, next: NextFunction) => {
     const decoded = jwt.verify(token, config.jwt_secret);
 
     res.locals.user = decoded;
+    console.log("decoded",decoded)
     next();
   } catch (error) {
     return res.status(401).json({
