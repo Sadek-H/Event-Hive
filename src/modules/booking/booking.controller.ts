@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { bookingService, getbookingservice } from "./booking.service.js";
+import { bookingService, cancelBookingService, getbookingservice } from "./booking.service.js";
 
 export const bookingController = async (req:Request,res:Response)=>{
           const {event_id, attendee_id, tickets_booked} = req.body
@@ -20,3 +20,57 @@ const attendee_id =  res.locals.user.id
       data: result
     });
 }
+
+export const cancelBookingController = async (req:Request, res:Response) => {
+  try {
+    const bookid = Number(req.params.id);
+    const attendeeid = Number(res.locals.user.id);
+
+   
+
+    const result = await cancelBookingService(
+      bookid,
+      attendeeid
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Booking cancelled successfully",
+      data: result
+    });
+
+  } catch (error: any) {
+    if (error.message === "BOOKING_NOT_FOUND") {
+      return res.status(404).json({
+        success: false,
+        message: "Booking not found"
+      });
+    }
+
+    if (error.message === "NOT_BOOKING_OWNER") {
+      return res.status(403).json({
+        success: false,
+        message: "You are not allowed to cancel this booking"
+      });
+    }
+
+    if (error.message === "BOOKING_ALREADY_CANCELLED") {
+      return res.status(409).json({
+        success: false,
+        message: "Booking already cancelled"
+      });
+    }
+
+    if (error.message === "EVENT_ALREADY_PASSED") {
+      return res.status(400).json({
+        success: false,
+        message: "Cannot cancel booking after event has passed"
+      });
+    }
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error"
+    });
+  }
+};

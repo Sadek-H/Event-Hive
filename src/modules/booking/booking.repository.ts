@@ -14,7 +14,7 @@ export const Bookingticket = async (
     [event_id],
   );
   console.log("event_id:", event_id);
-console.log("eventData:", event.rows);
+  console.log("eventData:", event.rows);
   const eventdata = event.rows[0];
 
   if (!eventdata) {
@@ -31,14 +31,14 @@ console.log("eventData:", event.rows);
   if (Number(eventdata.available_seats) < tickets_booked) {
     throw new Error("NOT_ENOUGH_SEATS");
   }
-   // Decrease available seats
-    await pool.query(
-      `UPDATE events
+  // Decrease available seats
+  await pool.query(
+    `UPDATE events
        SET available_seats = available_seats - $1,
            updated_at = NOW()
        WHERE id = $2`,
-      [tickets_booked, event_id]
-    );
+    [tickets_booked, event_id],
+  );
   //create booking
   const booking = await pool.query(
     `insert into bookings (event_id,attendee_id,tickets_booked,total_price)
@@ -50,10 +50,7 @@ console.log("eventData:", event.rows);
   return booking.rows[0];
 };
 
-
-
 export const getbookings = async (id: number) => {
-
   const result = await pool.query(
     `SELECT
       bookings.id,
@@ -78,8 +75,53 @@ export const getbookings = async (id: number) => {
     WHERE bookings.attendee_id = $1
 
     ORDER BY bookings.created_at DESC`,
-    [id]
+    [id],
   );
 
   return result.rows;
+};
+
+export const cancelbooking = async (bookingid: number, attendeeid: number) => {
+  const bookdata = await pool.query(
+    `
+         SELECT bookings.*
+          FROM bookings
+          JOIN events
+          ON events.id = bookings.event_id
+          WHERE bookings.id = $1
+          
+          `,
+    [bookingid],
+  );
+  const booking = bookdata.rows[0];
+  if (!booking) {
+    throw new Error("BOOKING_NOT_FOUND");
+  }
+  if (Number(booking.attendee_id) !== attendeeid) {
+    throw new Error("NOT_BOOKING_OWNER");
+  }
+
+  if (new Date(booking.date).getTime() <= Date.now()) {
+    throw new Error("EVENT_ALREADY_PASSED");
+  }
+
+  await pool.query(
+    `
+    update bookings set status='cancelled'
+    where id = $1
+    `,
+    [bookingid],
+  );
+
+  await pool.query(
+    `UPDATE events
+     SET available_seats = available_seats + $1
+     WHERE id = $2`,
+    [booking.tickets_booked, booking.event_id],
+  );
+
+  return {
+    ...booking,
+    status: "cancelled",
+  };
 };

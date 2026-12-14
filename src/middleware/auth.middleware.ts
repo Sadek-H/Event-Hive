@@ -5,7 +5,7 @@ import type { NextFunction, Request, Response } from "express";
 
 const auth = (req: Request, res: Response, next: NextFunction) => {
   const authHeader = req.headers.authorization;
-  console.log("authheader",authHeader)
+  // console.log("authheader",authHeader)
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
     return res.status(401).json({
       success: false,
@@ -24,7 +24,7 @@ const auth = (req: Request, res: Response, next: NextFunction) => {
     const decoded = jwt.verify(token, config.jwt_secret);
 
     res.locals.user = decoded;
-    console.log("decoded",decoded)
+    // console.log("decoded",decoded)
     next();
   } catch (error) {
     return res.status(401).json({
