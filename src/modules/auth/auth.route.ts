@@ -5,7 +5,7 @@ import auth from "../../middleware/auth.middleware.js";
 const router = Router()
 
 router.post("/signup",Usercontroller)
-router.get("/login",userlogincontroll)
+router.post("/login",userlogincontroll)
 
 router.get("/me", auth, (req, res) => {
   res.status(200).json({

@@ -34,14 +34,24 @@ export const geteventserviceid = async(Id:number)=>{
      } ;
 }
 
-export const updateeventservice =async (id:number,data:any)=>{
-      const result = await updateevent(id,data)
+export const updateeventservice =async (id:number,data:any,organizer_id:number)=>{
+  const result = await updateevent(id,data)
+  const event = await geteventserviceid(id)
+  console.log(event)
+      if (Number(event.organizer_id) !== organizer_id) {
+         throw new Error("NOT_EVENT_OWNER");
+}
       console.log("Service:", result);
        return result ;
 }
 
 
-export const deleteeventService = (id:number)=>{
+export const deleteeventService = async (id:number,organizer_id:number)=>{
+  const event = await geteventserviceid(id)
+   if (Number(event.organizer_id) !== organizer_id) {
+         throw new Error("NOT_EVENT_OWNER");
+}
+
   const data = eventdelete(id)
   return data;
 }

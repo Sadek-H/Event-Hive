@@ -1,28 +1,39 @@
-import type { Request, Response } from "express";
+import type { NextFunction, Request, Response } from "express";
 import { deleteeventService, Eventcreate, geteventservice, geteventserviceid, updateeventservice } from "./event.service.js";
 
-export const eventControll = async(req:Request,res:Response)=>{
+export const eventControll = async(req:Request,res:Response,next:NextFunction)=>{
          const organizer_id = res.locals.user.id;
-        const result = await Eventcreate(req.body,organizer_id)
+       try{
+         const result = await Eventcreate(req.body,organizer_id)
        console.log("event",result)
         res.status(201).json({
             success:true,
             message: "Event created successfully ",
             data: result
         })
+       }
+       catch(error){
+        next(error)
+       }
 }
 
-export const geteventcontroll = async(req:Request,res:Response)=>{
-      const result = await geteventservice();
+export const geteventcontroll = async(req:Request,res:Response,next:NextFunction)=>{
+     try{
+       const result = await geteventservice();
       res.status(200).json({
         success:true,
         message: "Events retrieved successfully",
         data: result
       })
+     }
+     catch(error){
+      next(error)
+     }
 }
-export const geteventcontrollid = async(req:Request,res:Response)=>{
+export const geteventcontrollid = async(req:Request,res:Response,next:NextFunction)=>{
     const Id = Number(req.params.id)
-      const result = await geteventserviceid(Id);
+    try{
+        const result = await geteventserviceid(Id);
        if (!result) {
     return res.status(404).json({
       success: false,
@@ -36,22 +47,35 @@ export const geteventcontrollid = async(req:Request,res:Response)=>{
         data: result
       })
 }
+catch(error){
+  next(error)
+}
+    }
 
-export const updateeventcontrol =async (req:Request,res:Response) => {
+export const updateeventcontrol =async (req:Request,res:Response,next:NextFunction) => {
+  try{
      const Id = Number(req.params.id);
-     const body:any = await(req.body)
-     const data = await updateeventservice(Id, body);
-     console.log("data",data)
+     const organizer_id = Number(res.locals.user.id);
+      const body:any = await(req.body)
+     
+     const data = await updateeventservice(Id, body,organizer_id);
+   
      res.status(200).json({
       success:true,
       message: "Event updated successfully",
       data: data
      })
+   }
+   catch(error){
+        next(error)
+   }
 }
 
-export const deleteeventcontroller = async(req:Request,res:Response)=>{
-       const id = Number(req.params.id) ; 
-       const data = await deleteeventService(id);
+export const deleteeventcontroller = async(req:Request,res:Response,next:NextFunction)=>{
+  try{
+         const id = Number(req.params.id) ; 
+         const organizer_id = Number(res.locals.user.id)
+        const data = await deleteeventService(id,organizer_id);
        console.log("data",data)
        res.status(200).json({
         
@@ -60,5 +84,9 @@ export const deleteeventcontroller = async(req:Request,res:Response)=>{
   "data": null
 
        })
+       }
+       catch(error){
+          next(error)
+       }
 }
 
