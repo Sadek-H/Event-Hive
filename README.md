@@ -10,7 +10,7 @@ It provides role-based access control for attendees and organizers to ensure sec
 
 ## Live Deployment
 
-**Live Backend URL:** `https://event-hive-silk.vercel.app/`
+**Live Backend URL:** https://event-hive-silk.vercel.app/
 
 ## Technologies Used
 
