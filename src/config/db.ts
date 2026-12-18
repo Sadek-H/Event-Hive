@@ -1,7 +1,8 @@
 import { Pool } from "pg";
-import config from "./index.js";
+
 import fs from "fs";
 import path from "path";
+import config from "./index.js";
 
 export const pool = new Pool({
   connectionString: config.DB_url,

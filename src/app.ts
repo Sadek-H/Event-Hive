@@ -9,7 +9,7 @@ const app = express();
 app.use(express.json())
 
 app.get("/", (req,res)=>{
-    console.log("Server is running");
+     res.status(200).send("Server is running");
 })
 
 app.use("/api/v1/auth", router);
