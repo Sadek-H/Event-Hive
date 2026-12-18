@@ -99,7 +99,7 @@ export const getbookings = async (id: number) => {
 export const cancelbooking = async (bookingid: number, attendeeid: number) => {
   const bookdata = await pool.query(
     `
-         SELECT bookings.*
+         SELECT bookings.*, events.date AS event_date
           FROM bookings
           JOIN events
           ON events.id = bookings.event_id
@@ -116,9 +116,12 @@ export const cancelbooking = async (bookingid: number, attendeeid: number) => {
     throw new Error("NOT_BOOKING_OWNER");
   }
 
-  if (new Date(booking.date).getTime() <= Date.now()) {
+  if (new Date(booking.event_date).getTime() <= Date.now()) {
     throw new Error("EVENT_ALREADY_PASSED");
   }
+  if (booking.status === "cancelled") {
+  throw new Error("BOOKING_ALREADY_CANCELLED");
+}
 
   await pool.query(
     `

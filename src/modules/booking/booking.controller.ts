@@ -39,7 +39,7 @@ export const cancelBookingController = async (req:Request, res:Response,next:Nex
   try {
     const bookid = Number(req.params.id);
     const attendeeid = Number(res.locals.user.id);
-
+    console.log(attendeeid)
    
 
     const result = await cancelBookingService(
