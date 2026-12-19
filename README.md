@@ -267,7 +267,7 @@ The database uses primary keys, foreign keys, unique constraints, and check cons
 
 ## Interview Video
 
-**Video Link:** `YOUR_INTERVIEW_VIDEO_URL`
+**Video Link:** [`VIDEO_URL`](https://drive.google.com/file/d/1QubAnDYrOSRkvFvvDelsTUgyfFEOGE10/view?usp=sharing)
 
 ## Author
 
